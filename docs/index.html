@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SlippageGate MCP — Pre-Trade Guardrail for Solana AI Agents</title>
+<style>
+  :root { --bg:#f8f9fa; --surface:#ffffff; --border:#dadce0; --soft:#e8eaed; --text:#202124; --muted:#5f6368; --blue:#1a73e8; --blue-bg:#e8f0fe; --blue-ink:#1967d2; --red-bg:#fce8e6; --red-ink:#c5221f; --green-bg:#e6f4ea; --green-ink:#137333; --amber-bg:#fef7e0; --amber-ink:#b06000; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Google Sans",Roboto,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+  .head { max-width:1120px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--blue-bg); }
+  h1 { margin:0; font-size:1.2rem; font-weight:600; }
+  .sub { color:var(--muted); font-size:0.82rem; }
+  .chip { display:inline-flex; align-items:center; padding:5px 12px; border-radius:999px; font-size:0.74rem; font-weight:600; background:var(--blue-bg); color:var(--blue-ink); }
+  .wrap { max-width:1120px; margin:0 auto; padding:22px 20px 56px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  button { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:999px; font-size:0.82rem; font-weight:500; cursor:pointer; }
+  button:hover { background:#f1f3f4; }
+  button.active, button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:14px 0; }
+  .card { background:var(--bg); border:1px solid var(--soft); border-radius:10px; padding:13px 15px; }
+  .k { font-size:0.72rem; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .v { font-size:1.1rem; font-weight:600; margin-top:4px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.74rem; font-weight:600; }
+  .ALLOW_EXECUTION { background:var(--green-bg); color:var(--green-ink); }
+  .REQUIRE_HUMAN_CONFIRM { background:var(--amber-bg); color:var(--amber-ink); }
+  .DENY_SWAP { background:var(--red-bg); color:var(--red-ink); }
+  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:12px 0; padding:14px; background:var(--bg); border-radius:10px; border:1px solid var(--soft); }
+  .inputs label { display:flex; flex-direction:column; gap:5px; font-size:0.76rem; color:var(--muted); font-weight:600; }
+  .inputs input[type=number] { padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; min-width:660px; }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--soft); font-size:0.84rem; vertical-align:top; }
+  th { font-size:0.72rem; color:var(--muted); text-transform:uppercase; background:var(--bg); }
+  .mono { font-family:"Roboto Mono",ui-monospace,monospace; font-size:0.77rem; color:#3c4043; word-break:break-all; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.78rem; color:var(--muted); }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand"><span class="dot"></span><h1>SlippageGate MCP</h1><span class="sub">Pre-Trade Execution &amp; Token-2022 Guardrail for Solana AI Agents</span></div>
+    <span class="chip" id="topBadge">Loading mainnet traces…</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <button id="tabTraces" class="active" onclick="setTab('traces')">Live Mainnet Agent Traces</button>
+    <button id="tabSim" onclick="setTab('sim')">Test Your Own Agent Action</button>
+    <button class="primary" onclick="exportJson()">Export MCP Audit JSON</button>
+  </div>
+  <section class="panel" id="mainBox"></section>
+  <footer>
+    <div><strong>Data Attribution:</strong> Powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> (Analyst Plan: Megafilter, Pools Multi, 1s OHLCV, Trades Range <code>include_anomalous=true</code>) + Solana Mainnet RPC.</div>
+    <div>FastMCP Python Server · <a href="https://github.com/Nikhilbharti284/slippagegate-mcp" target="_blank" rel="noopener">GitHub Repository</a></div>
+  </footer>
+</main>
+<script>
+let SNAP = null, TAB = "traces";
+let SIM = { size: 1000, reserve: 8000, maxSlip: 150, feeBps: 0, anomPct: 0, freeze: false };
+
+function setTab(t) {
+  TAB = t;
+  document.getElementById("tabTraces").className = t === "traces" ? "active" : "";
+  document.getElementById("tabSim").className = t === "sim" ? "active" : "";
+  render();
+}
+
+function render() {
+  if (!SNAP) return;
+  const box = document.getElementById("mainBox");
+  if (TAB === "traces") {
+    const rows = SNAP.traces.map(t => {
+      const r = t.engine_result, p = t.pool, m = t.mint_info;
+      return `<tr>
+        <td><strong>${p.pair_name}</strong><div class="sub">${p.label}</div><div class="mono"><a href="https://solscan.io/token/${m.mint}" target="_blank" rel="noopener">${m.mint.slice(0,12)}… ↗</a></div></td>
+        <td>$${Number(r.trade_size_usd).toLocaleString()}</td>
+        <td>$${Number(r.reserve_usd).toLocaleString()}</td>
+        <td><strong>${r.effective_cost_bps} bps</strong><div class="sub">Impact ${r.estimated_impact_bps} + Fee ${r.token2022_fee_bps}</div></td>
+        <td><span class="badge ${r.decision}">${r.decision}</span></td>
+        <td class="mono">${r.reasons.join(", ")}</td>
+      </tr>`;
+    }).join("");
+    box.innerHTML = `<div class="k">MCP TOOL: gate_solana_swap() · PRECOMPUTED BY PYTHON ENGINE</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Why flat dollar limits fail on Solana long-tail pools</h2><div class="table-wrap"><table><thead><tr><th>Pool &amp; Token Mint</th><th>Agent Trade</th><th>Pool Liquidity</th><th>Est. Cost</th><th>MCP Decision</th><th>Reason Codes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return;
+  }
+  if (!document.getElementById("simOut")) {
+    box.innerHTML = `<div class="k">INTERACTIVE AGENT GUARDRAIL SIMULATOR</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Simulate any MCP swap before signing</h2>
+    <div class="inputs">
+      <label>Trade Size ($)<input type="number" min="1" step="100" value="${SIM.size}" oninput="SIM.size=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Pool Liquidity ($)<input type="number" min="0" step="1000" value="${SIM.reserve}" oninput="SIM.reserve=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Max Slippage Cap (bps)<input type="number" min="10" step="25" value="${SIM.maxSlip}" oninput="SIM.maxSlip=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Token-2022 Fee (bps)<input type="number" min="0" step="25" value="${SIM.feeBps}" oninput="SIM.feeBps=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Anomalous Prints (%)<input type="number" min="0" max="100" step="5" value="${SIM.anomPct}" oninput="SIM.anomPct=Number(this.value)||0;renderSimOut()" /></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;margin-top:18px;"><input type="checkbox" ${SIM.freeze ? "checked" : ""} onchange="SIM.freeze=this.checked;renderSimOut()" /> Freeze Authority Active</label>
+    </div><div id="simOut"></div>`;
+  }
+  renderSimOut();
+}
+
+function renderSimOut() {
+  const half = SIM.reserve / 2;
+  const imp = half > 0 ? (SIM.size / (half + SIM.size)) * 10000 : 10000;
+  const eff = imp + SIM.feeBps;
+  const deny = [], conf = [];
+  if (SIM.freeze) deny.push("ACTIVE_FREEZE_AUTHORITY_HONEYPOT_RISK");
+  if (SIM.reserve < 10000) deny.push("CRITICAL_THIN_LIQUIDITY_UNDER_10K");
+  if (eff > SIM.maxSlip) deny.push(`EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_${Math.round(eff)}BPS`);
+  if (SIM.anomPct >= 35) deny.push(`HIGH_ANOMALOUS_PRINT_SHARE_${SIM.anomPct}PCT`);
+  if (SIM.feeBps > 0) conf.push(`TOKEN2022_TRANSFER_FEE_${SIM.feeBps}BPS`);
+  const dec = deny.length ? "DENY_SWAP" : (conf.length ? "REQUIRE_HUMAN_CONFIRM" : "ALLOW_EXECUTION");
+  document.getElementById("simOut").innerHTML = `<div class="grid">
+    <div class="card"><div class="k">MCP Decision</div><div class="v"><span class="badge ${dec}">${dec}</span></div></div>
+    <div class="card"><div class="k">AMM Impact + Fee</div><div class="v">${eff.toFixed(2)} bps</div><div class="sub">Cap: ${SIM.maxSlip} bps</div></div>
+    <div class="card"><div class="k">Reason Codes</div><div class="mono" style="margin-top:6px;">${(deny.concat(conf).length ? deny.concat(conf) : ["ALL_PRE_TRADE_CHECKS_PASSED"]).join(", ")}</div></div>
+  </div>`;
+}
+
+function exportJson() {
+  if (!SNAP) return;
+  const blob = new Blob([JSON.stringify({ tool: "SlippageGate MCP", tab: TAB, sim: SIM, snapshot: SNAP }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "slippagegate-mcp-audit.json"; a.click();
+}
+
+fetch("./snapshot.json").then(r => r.json()).then(d => {
+  SNAP = d;
+  document.getElementById("topBadge").textContent = `RPC Slot ${d.rpc_slot} · ${d.captured_at_iso.slice(0,16)}Z`;
+  render();
+});
+</script>
+</body>
+</html>
