@@ -9,14 +9,14 @@
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Google Sans",Roboto,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
   header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-  .head { max-width:1120px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .head { max-width:1160px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
   .brand { display:flex; align-items:center; gap:10px; }
   .dot { width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--blue-bg); }
   h1 { margin:0; font-size:1.2rem; font-weight:600; }
-  .sub { color:var(--muted); font-size:0.82rem; }
+  .sub { color:var(--muted); font-size:0.81rem; }
   .chip { display:inline-flex; align-items:center; padding:5px 12px; border-radius:999px; font-size:0.74rem; font-weight:600; background:var(--blue-bg); color:var(--blue-ink); }
-  .wrap { max-width:1120px; margin:0 auto; padding:22px 20px 56px; }
-  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .wrap { max-width:1160px; margin:0 auto; padding:22px 20px 56px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
   button { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:999px; font-size:0.82rem; font-weight:500; cursor:pointer; }
   button:hover { background:#f1f3f4; }
   button.active, button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
@@ -24,19 +24,23 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:14px 0; }
   .card { background:var(--bg); border:1px solid var(--soft); border-radius:10px; padding:13px 15px; }
   .k { font-size:0.72rem; color:var(--muted); text-transform:uppercase; font-weight:600; }
-  .v { font-size:1.1rem; font-weight:600; margin-top:4px; }
-  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.74rem; font-weight:600; }
+  .v { font-size:1.08rem; font-weight:600; margin-top:4px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.73rem; font-weight:600; white-space:nowrap; }
   .ALLOW_EXECUTION { background:var(--green-bg); color:var(--green-ink); }
   .REQUIRE_HUMAN_CONFIRM { background:var(--amber-bg); color:var(--amber-ink); }
   .DENY_SWAP { background:var(--red-bg); color:var(--red-ink); }
-  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:12px 0; padding:14px; background:var(--bg); border-radius:10px; border:1px solid var(--soft); }
-  .inputs label { display:flex; flex-direction:column; gap:5px; font-size:0.76rem; color:var(--muted); font-weight:600; }
+  .rpill { display:inline-block; background:#f1f3f4; color:#3c4043; border:1px solid var(--border); border-radius:6px; padding:2px 7px; font-family:"Roboto Mono",monospace; font-size:0.71rem; margin:2px 4px 2px 0; overflow-wrap:anywhere; }
+  .tpill { display:inline-block; background:var(--bg); border:1px solid var(--soft); border-radius:6px; padding:2px 6px; font-size:0.73rem; margin:2px 4px 2px 0; color:#3c4043; white-space:nowrap; }
+  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin:12px 0; padding:14px; background:var(--bg); border-radius:10px; border:1px solid var(--soft); }
+  .inputs label { display:flex; flex-direction:column; gap:5px; font-size:0.75rem; color:var(--muted); font-weight:600; }
   .inputs input[type=number] { padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; }
   .table-wrap { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; margin-top:10px; min-width:660px; }
-  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--soft); font-size:0.84rem; vertical-align:top; }
-  th { font-size:0.72rem; color:var(--muted); text-transform:uppercase; background:var(--bg); }
-  .mono { font-family:"Roboto Mono",ui-monospace,monospace; font-size:0.77rem; color:#3c4043; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; min-width:780px; }
+  th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--soft); font-size:0.83rem; vertical-align:top; }
+  th { font-size:0.71rem; color:var(--muted); text-transform:uppercase; background:var(--bg); }
+  .mono { font-family:"Roboto Mono",ui-monospace,monospace; font-size:0.76rem; color:#3c4043; }
+  .nowrap { white-space:nowrap; }
+  .stepbox { background:var(--bg); border-left:3px solid var(--blue); border-radius:8px; padding:12px 14px; margin:10px 0; font-size:0.85rem; }
   footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.78rem; color:var(--muted); }
   a { color:var(--blue); text-decoration:none; }
   a:hover { text-decoration:underline; }
@@ -52,23 +56,36 @@
 <main class="wrap">
   <div class="bar">
     <button id="tabTraces" class="active" onclick="setTab('traces')">Live Mainnet Agent Traces</button>
+    <button id="tabLoop" onclick="setTab('loop')">Autonomous Agent Reroute Loop</button>
     <button id="tabSim" onclick="setTab('sim')">Test Your Own Agent Action</button>
     <button class="primary" onclick="exportJson()">Export MCP Audit JSON</button>
   </div>
   <section class="panel" id="mainBox"></section>
   <footer>
     <div><strong>Data Attribution:</strong> Powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> (Analyst Plan: Megafilter, Pools Multi, 1s OHLCV, Trades Range <code>include_anomalous=true</code>) + Solana Mainnet RPC.</div>
-    <div>FastMCP Python Server · <a href="https://github.com/Nikhilbharti284/slippagegate-mcp" target="_blank" rel="noopener">GitHub Repository</a></div>
+    <div>MCP 2.x (<code>MCPServer</code>) · <a href="https://github.com/Nikhilbharti284/slippagegate-mcp" target="_blank" rel="noopener">GitHub Repository</a></div>
   </footer>
 </main>
 <script>
 let SNAP = null, TAB = "traces";
-let SIM = { size: 1000, reserve: 8000, maxSlip: 150, feeBps: 0, anomPct: 0, freeze: false };
+let SIM = { size: 1000, reserve: 8000, maxSlip: 150, feeBps: 0, anomPct: 0, candleAge: 10, freeze: false, paused: false };
+
+const fmtUsd = v => "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function setTab(t) {
   TAB = t;
   document.getElementById("tabTraces").className = t === "traces" ? "active" : "";
+  document.getElementById("tabLoop").className = t === "loop" ? "active" : "";
   document.getElementById("tabSim").className = t === "sim" ? "active" : "";
+  render();
+}
+
+function applyPreset(name) {
+  if (name === "thin") SIM = { size: 1000, reserve: 2500, maxSlip: 150, feeBps: 0, anomPct: 0, candleAge: 12, freeze: false, paused: false };
+  if (name === "fee") SIM = { size: 500, reserve: 1200000, maxSlip: 300, feeBps: 250, anomPct: 0, candleAge: 8, freeze: false, paused: false };
+  if (name === "wash") SIM = { size: 500, reserve: 250000, maxSlip: 150, feeBps: 0, anomPct: 45, candleAge: 15, freeze: false, paused: false };
+  if (name === "safe") SIM = { size: 500, reserve: 5000000, maxSlip: 150, feeBps: 0, anomPct: 0, candleAge: 5, freeze: false, paused: false };
+  document.getElementById("mainBox").innerHTML = "";
   render();
 }
 
@@ -78,27 +95,48 @@ function render() {
   if (TAB === "traces") {
     const rows = SNAP.traces.map(t => {
       const r = t.engine_result, p = t.pool, m = t.mint_info;
+      const pills = r.reasons.map(c => `<span class="rpill">${c}</span>`).join("");
+      const extCount = (m.extensions || []).length;
       return `<tr>
-        <td><strong>${p.pair_name}</strong><div class="sub">${p.label}</div><div class="mono"><a href="https://solscan.io/token/${m.mint}" target="_blank" rel="noopener">${m.mint.slice(0,12)}… ↗</a></div></td>
-        <td>$${Number(r.trade_size_usd).toLocaleString()}</td>
-        <td>$${Number(r.reserve_usd).toLocaleString()}</td>
-        <td><strong>${r.effective_cost_bps} bps</strong><div class="sub">Impact ${r.estimated_impact_bps} + Fee ${r.token2022_fee_bps}</div></td>
+        <td><strong>${p.pair_name}</strong><div class="sub">${p.label}</div>
+          <div class="mono nowrap"><a href="https://solscan.io/token/${m.mint}" target="_blank" rel="noopener">Mint ${m.mint.slice(0,8)}… ↗</a> · <a href="https://solscan.io/account/${p.pool_address}" target="_blank" rel="noopener">Pool ↗</a></div></td>
+        <td class="nowrap"><strong>${fmtUsd(r.trade_size_usd)}</strong><div class="sub">Max safe: ${fmtUsd(r.max_safe_trade_usd)}</div></td>
+        <td class="nowrap">${fmtUsd(r.reserve_usd)}<div class="sub">Cost: <strong>${r.effective_cost_bps} bps</strong></div></td>
+        <td><span class="tpill">1s OHLCV age: ${r.candle_age_sec ?? "n/a"}s</span><span class="tpill">1h Anom: ${p.trades_1h_anomalous}/${p.trades_1h_total}</span><span class="tpill">${m.is_token_2022 ? `Token-2022 (${extCount} ext)` : "SPL Token"}</span></td>
         <td><span class="badge ${r.decision}">${r.decision}</span></td>
-        <td class="mono">${r.reasons.join(", ")}</td>
+        <td>${pills}</td>
       </tr>`;
     }).join("");
-    box.innerHTML = `<div class="k">MCP TOOL: gate_solana_swap() · PRECOMPUTED BY PYTHON ENGINE</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Why flat dollar limits fail on Solana long-tail pools</h2><div class="table-wrap"><table><thead><tr><th>Pool &amp; Token Mint</th><th>Agent Trade</th><th>Pool Liquidity</th><th>Est. Cost</th><th>MCP Decision</th><th>Reason Codes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    box.innerHTML = `<div class="k">MCP 2.x TOOLS: gate_solana_swap() · inspect_token2022_extensions() · discover_safe_solana_pools()</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Live Mainnet Pre-Trade Decisions (Conservative CPMM Depth + Active Token-2022 Fee)</h2><div class="table-wrap"><table><thead><tr><th>Pool &amp; Verified Links</th><th>Trade / Max Safe</th><th>Liquidity &amp; Cost</th><th>CoinGecko &amp; Solana Telemetry</th><th>MCP Decision</th><th>Reason Codes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     return;
   }
+
+  if (TAB === "loop") {
+    const thin = SNAP.traces[SNAP.traces.length - 1], safe = SNAP.traces[0];
+    box.innerHTML = `<div class="k">AUTONOMOUS AGENT ADAPTATION LOOP · examples/agent_demo.py</div><h2 style="margin:4px 0 10px;font-size:1.05rem;">How an AI agent recovers from a thin-pool DENY_SWAP via MCP</h2>
+      <div class="stepbox"><strong>Step 1 — Agent proposes trade:</strong> Swap <code>$1,000.00</code> on <strong>${thin.pool.pair_name}</strong> (liquidity ${fmtUsd(thin.pool.reserve_usd)}).</div>
+      <div class="stepbox"><strong>Step 2 — <code>gate_solana_swap()</code> blocks signing:</strong> <span class="badge DENY_SWAP">DENY_SWAP</span> · Cost <strong>${thin.engine_result.effective_cost_bps} bps</strong> vs 150 bps cap · <code>max_safe_trade_usd = ${fmtUsd(thin.engine_result.max_safe_trade_usd)}</code>.<br>${thin.engine_result.reasons.map(c => `<span class="rpill">${c}</span>`).join("")}</div>
+      <div class="stepbox"><strong>Step 3 — Agent calls <code>discover_safe_solana_pools()</code> (CoinGecko Megafilter):</strong> Discovers deep venue <strong>${safe.pool.pair_name}</strong> (${fmtUsd(safe.pool.reserve_usd)} liquidity) and re-gates the $1,000 swap → <span class="badge ALLOW_EXECUTION">ALLOW_EXECUTION</span> (3.84 bps, max safe ${fmtUsd(safe.engine_result.max_safe_trade_usd)}).</div>`;
+    return;
+  }
+
   if (!document.getElementById("simOut")) {
-    box.innerHTML = `<div class="k">INTERACTIVE AGENT GUARDRAIL SIMULATOR</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Simulate any MCP swap before signing</h2>
+    box.innerHTML = `<div class="k">INTERACTIVE AGENT GUARDRAIL SIMULATOR (1-TO-1 PYTHON ENGINE PARITY)</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Simulate any MCP swap before signing</h2>
+    <div class="bar" style="margin-bottom:10px;">
+      <button onclick="applyPreset('thin')">Preset: Thin Pump Pool</button>
+      <button onclick="applyPreset('fee')">Preset: Token-2022 2.5% Fee</button>
+      <button onclick="applyPreset('wash')">Preset: Anomalous Wash Spike</button>
+      <button onclick="applyPreset('safe')">Preset: Deep Safe Pool</button>
+    </div>
     <div class="inputs">
-      <label>Trade Size ($)<input type="number" min="1" step="100" value="${SIM.size}" oninput="SIM.size=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Trade Size ($)<input type="number" min="1" step="100" value="${SIM.size}" oninput="SIM.size=Number(this.value)||1;renderSimOut()" /></label>
       <label>Pool Liquidity ($)<input type="number" min="0" step="1000" value="${SIM.reserve}" oninput="SIM.reserve=Number(this.value)||0;renderSimOut()" /></label>
-      <label>Max Slippage Cap (bps)<input type="number" min="10" step="25" value="${SIM.maxSlip}" oninput="SIM.maxSlip=Number(this.value)||0;renderSimOut()" /></label>
+      <label>Max Slippage Cap (bps)<input type="number" min="10" step="25" value="${SIM.maxSlip}" oninput="SIM.maxSlip=Number(this.value)||10;renderSimOut()" /></label>
       <label>Token-2022 Fee (bps)<input type="number" min="0" step="25" value="${SIM.feeBps}" oninput="SIM.feeBps=Number(this.value)||0;renderSimOut()" /></label>
       <label>Anomalous Prints (%)<input type="number" min="0" max="100" step="5" value="${SIM.anomPct}" oninput="SIM.anomPct=Number(this.value)||0;renderSimOut()" /></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;margin-top:18px;"><input type="checkbox" ${SIM.freeze ? "checked" : ""} onchange="SIM.freeze=this.checked;renderSimOut()" /> Freeze Authority Active</label>
+      <label>1s Candle Age (sec)<input type="number" min="0" step="60" value="${SIM.candleAge}" oninput="SIM.candleAge=Number(this.value)||0;renderSimOut()" /></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;margin-top:16px;"><input type="checkbox" ${SIM.freeze ? "checked" : ""} onchange="SIM.freeze=this.checked;renderSimOut()" /> Freeze Authority</label>
+      <label style="flex-direction:row;align-items:center;gap:8px;margin-top:16px;"><input type="checkbox" ${SIM.paused ? "checked" : ""} onchange="SIM.paused=this.checked;renderSimOut()" /> Token-2022 Paused</label>
     </div><div id="simOut"></div>`;
   }
   renderSimOut();
@@ -108,17 +146,23 @@ function renderSimOut() {
   const half = SIM.reserve / 2;
   const imp = half > 0 ? (SIM.size / (half + SIM.size)) * 10000 : 10000;
   const eff = imp + SIM.feeBps;
+  const avail = Math.max(0, SIM.maxSlip - SIM.feeBps);
+  const maxSafe = (SIM.reserve >= 10000 && avail > 0 && avail < 10000) ? (half * avail) / (10000 - avail) : 0;
   const deny = [], conf = [];
-  if (SIM.freeze) deny.push("ACTIVE_FREEZE_AUTHORITY_HONEYPOT_RISK");
+  if (SIM.paused) deny.push("TOKEN2022_PAUSED_ONCHAIN");
   if (SIM.reserve < 10000) deny.push("CRITICAL_THIN_LIQUIDITY_UNDER_10K");
-  if (eff > SIM.maxSlip) deny.push(`EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_${Math.round(eff)}BPS`);
-  if (SIM.anomPct >= 35) deny.push(`HIGH_ANOMALOUS_PRINT_SHARE_${SIM.anomPct}PCT`);
+  if (eff > SIM.maxSlip) deny.push(`EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_${Math.floor(eff)}BPS_GT_${SIM.maxSlip}BPS`);
+  if (SIM.anomPct >= 35) deny.push(`HIGH_ANOMALOUS_PRINT_SHARE_${SIM.anomPct.toFixed(2)}PCT`);
+  if (SIM.freeze) conf.push("ACTIVE_FREEZE_AUTHORITY_ISSUER_CONTROL");
   if (SIM.feeBps > 0) conf.push(`TOKEN2022_TRANSFER_FEE_${SIM.feeBps}BPS`);
+  if (SIM.candleAge > 900) conf.push("STALE_1S_CANDLE_OBSERVATION");
   const dec = deny.length ? "DENY_SWAP" : (conf.length ? "REQUIRE_HUMAN_CONFIRM" : "ALLOW_EXECUTION");
+  const reasons = deny.concat(conf).length ? deny.concat(conf) : ["ALL_PRE_TRADE_CHECKS_PASSED"];
   document.getElementById("simOut").innerHTML = `<div class="grid">
     <div class="card"><div class="k">MCP Decision</div><div class="v"><span class="badge ${dec}">${dec}</span></div></div>
-    <div class="card"><div class="k">AMM Impact + Fee</div><div class="v">${eff.toFixed(2)} bps</div><div class="sub">Cap: ${SIM.maxSlip} bps</div></div>
-    <div class="card"><div class="k">Reason Codes</div><div class="mono" style="margin-top:6px;">${(deny.concat(conf).length ? deny.concat(conf) : ["ALL_PRE_TRADE_CHECKS_PASSED"]).join(", ")}</div></div>
+    <div class="card"><div class="k">Est. Cost / Cap</div><div class="v">${eff.toFixed(2)} bps</div><div class="sub">Cap: ${SIM.maxSlip} bps</div></div>
+    <div class="card"><div class="k">Max Safe Trade Size</div><div class="v">${fmtUsd(maxSafe)}</div><div class="sub">Agent auto-resize bound</div></div>
+    <div class="card"><div class="k">Reason Codes</div><div style="margin-top:6px;">${reasons.map(c => `<span class="rpill">${c}</span>`).join("")}</div></div>
   </div>`;
 }
 

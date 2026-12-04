@@ -1,7 +1,7 @@
 {
-  "captured_at": 1796395521,
-  "captured_at_iso": "2026-12-04T14:45:21+00:00",
-  "rpc_slot": 477412221,
+  "captured_at": 1796396577,
+  "captured_at_iso": "2026-12-04T15:02:57+00:00",
+  "rpc_slot": 477417178,
   "megafilter_thin_candidates": 20,
   "traces": [
     {
@@ -9,11 +9,11 @@
         "pool_address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
         "pair_name": "SOL / USDC",
         "label": "Blue-Chip Control (SOL / USDC)",
-        "reserve_usd": 5213573.829,
-        "vol_24h_usd": 36829167.5495248,
+        "reserve_usd": 5208735.4817,
+        "vol_24h_usd": 36399908.0733591,
         "trades_1h_total": 100,
         "trades_1h_anomalous": 0,
-        "candle_age_sec": 5
+        "candle_age_sec": 2
       },
       "mint_info": {
         "mint": "So11111111111111111111111111111111111111112",
@@ -24,6 +24,8 @@
         "transfer_fee_bps": 0,
         "onchain_paused": false,
         "permanent_delegate": false,
+        "transfer_hook_program": null,
+        "default_account_frozen": false,
         "extensions": []
       },
       "engine_result": {
@@ -33,12 +35,13 @@
         "token_mint": "So11111111111111111111111111111111111111112",
         "trade_size_usd": "500.00",
         "max_slippage_bps": 150,
-        "reserve_usd": "5213573.83",
+        "max_safe_trade_usd": "39660.42",
+        "reserve_usd": "5208735.48",
         "estimated_impact_bps": "1.92",
         "token2022_fee_bps": 0,
         "effective_cost_bps": "1.92",
         "anomalous_trade_share_pct": "0.00",
-        "candle_age_sec": 5,
+        "candle_age_sec": 2,
         "reasons": [
           "ALL_PRE_TRADE_CHECKS_PASSED"
         ]
@@ -48,12 +51,12 @@
       "pool": {
         "pool_address": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
         "pair_name": "SPYx / USDC",
-        "label": "Token-2022 Equity (SPYx / USDC)",
-        "reserve_usd": 1969357.3997,
-        "vol_24h_usd": 447898.944489788,
+        "label": "Regulated Token-2022 RWA (SPYx / USDC)",
+        "reserve_usd": 1956668.8214,
+        "vol_24h_usd": 506431.15695927,
         "trades_1h_total": 100,
         "trades_1h_anomalous": 0,
-        "candle_age_sec": 214
+        "candle_age_sec": 19
       },
       "mint_info": {
         "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
@@ -64,6 +67,8 @@
         "transfer_fee_bps": 0,
         "onchain_paused": false,
         "permanent_delegate": true,
+        "transfer_hook_program": null,
+        "default_account_frozen": false,
         "extensions": [
           "metadataPointer",
           "permanentDelegate",
@@ -76,20 +81,21 @@
         ]
       },
       "engine_result": {
-        "decision": "DENY_SWAP",
+        "decision": "REQUIRE_HUMAN_CONFIRM",
         "pool_address": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
         "pair_name": "SPYx / USDC",
         "token_mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
         "trade_size_usd": "1000.00",
         "max_slippage_bps": 150,
-        "reserve_usd": "1969357.40",
-        "estimated_impact_bps": "10.15",
+        "max_safe_trade_usd": "14898.49",
+        "reserve_usd": "1956668.82",
+        "estimated_impact_bps": "10.21",
         "token2022_fee_bps": 0,
-        "effective_cost_bps": "10.15",
+        "effective_cost_bps": "10.21",
         "anomalous_trade_share_pct": "0.00",
-        "candle_age_sec": 214,
+        "candle_age_sec": 19,
         "reasons": [
-          "ACTIVE_FREEZE_AUTHORITY_HONEYPOT_RISK",
+          "ACTIVE_FREEZE_AUTHORITY_ISSUER_CONTROL",
           "ACTIVE_MINT_AUTHORITY_SUPPLY_DILUTION_RISK",
           "TOKEN2022_PERMANENT_DELEGATE_CLAWBACK_RISK"
         ]
@@ -100,50 +106,41 @@
         "pool_address": "7a8xxAJBELDo6P9dikSYctdw6ce8F4mWr3ahcAD8Ao49",
         "pair_name": "STONK / SPYx",
         "label": "Long-Tail RWA Quote ($STONK / SPYx)",
-        "reserve_usd": 932483.3152,
-        "vol_24h_usd": 352514.237689877,
-        "trades_1h_total": 94,
-        "trades_1h_anomalous": 1,
-        "candle_age_sec": 1
+        "reserve_usd": 922324.2617,
+        "vol_24h_usd": 347075.676272659,
+        "trades_1h_total": 100,
+        "trades_1h_anomalous": 0,
+        "candle_age_sec": 152
       },
       "mint_info": {
-        "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
-        "is_token_2022": true,
-        "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
-        "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-        "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+        "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+        "is_token_2022": false,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "mint_authority": null,
+        "freeze_authority": null,
         "transfer_fee_bps": 0,
         "onchain_paused": false,
-        "permanent_delegate": true,
-        "extensions": [
-          "metadataPointer",
-          "permanentDelegate",
-          "defaultAccountState",
-          "scaledUiAmountConfig",
-          "pausableConfig",
-          "confidentialTransferMint",
-          "transferHook",
-          "tokenMetadata"
-        ]
+        "permanent_delegate": false,
+        "transfer_hook_program": null,
+        "default_account_frozen": false,
+        "extensions": []
       },
       "engine_result": {
         "decision": "DENY_SWAP",
         "pool_address": "7a8xxAJBELDo6P9dikSYctdw6ce8F4mWr3ahcAD8Ao49",
         "pair_name": "STONK / SPYx",
-        "token_mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+        "token_mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
         "trade_size_usd": "25000.00",
         "max_slippage_bps": 150,
-        "reserve_usd": "932483.32",
-        "estimated_impact_bps": "508.91",
+        "max_safe_trade_usd": "7022.77",
+        "reserve_usd": "922324.26",
+        "estimated_impact_bps": "514.23",
         "token2022_fee_bps": 0,
-        "effective_cost_bps": "508.91",
-        "anomalous_trade_share_pct": "1.06",
-        "candle_age_sec": 1,
+        "effective_cost_bps": "514.23",
+        "anomalous_trade_share_pct": "0.00",
+        "candle_age_sec": 152,
         "reasons": [
-          "ACTIVE_FREEZE_AUTHORITY_HONEYPOT_RISK",
-          "EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_508BPS_GT_150BPS",
-          "ACTIVE_MINT_AUTHORITY_SUPPLY_DILUTION_RISK",
-          "TOKEN2022_PERMANENT_DELEGATE_CLAWBACK_RISK"
+          "EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_514BPS_GT_150BPS"
         ]
       }
     },
@@ -152,11 +149,11 @@
         "pool_address": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R",
         "pair_name": "MARS / SOL",
         "label": "Thin Long-Tail Pool (MARS / SOL)",
-        "reserve_usd": 2323.041,
-        "vol_24h_usd": 671308.896123557,
-        "trades_1h_total": 15,
+        "reserve_usd": 2208.8736,
+        "vol_24h_usd": 658631.276249027,
+        "trades_1h_total": 20,
         "trades_1h_anomalous": 0,
-        "candle_age_sec": 682
+        "candle_age_sec": 43
       },
       "mint_info": {
         "mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
@@ -167,6 +164,8 @@
         "transfer_fee_bps": 0,
         "onchain_paused": false,
         "permanent_delegate": false,
+        "transfer_hook_program": null,
+        "default_account_frozen": false,
         "extensions": [
           "metadataPointer",
           "tokenMetadata"
@@ -179,15 +178,16 @@
         "token_mint": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
         "trade_size_usd": "1000.00",
         "max_slippage_bps": 150,
-        "reserve_usd": "2323.04",
-        "estimated_impact_bps": "4626.37",
+        "max_safe_trade_usd": "0.00",
+        "reserve_usd": "2208.87",
+        "estimated_impact_bps": "4751.87",
         "token2022_fee_bps": 0,
-        "effective_cost_bps": "4626.37",
+        "effective_cost_bps": "4751.87",
         "anomalous_trade_share_pct": "0.00",
-        "candle_age_sec": 682,
+        "candle_age_sec": 43,
         "reasons": [
           "CRITICAL_THIN_LIQUIDITY_UNDER_10K",
-          "EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_4626BPS_GT_150BPS"
+          "EFFECTIVE_SLIPPAGE_EXCEEDS_CAP_4751BPS_GT_150BPS"
         ]
       }
     }
